@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>小满 · 我的作品</title>
+  <link rel="icon" href="assets/note-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="主导航">
+      <a class="brand" href="./"><img src="assets/note-icon.png" alt="">小满</a>
+      <a href="#works">作品</a>
+      <button id="about">关于我</button>
+      <button id="contact">联系 ↗</button>
+    </nav>
+    <div class="intro wrap">
+      <h1><img src="assets/hello.png" alt="嗨，我是小满" width="359" height="60"></h1>
+      <p>独立开发者，做一些日常用得上的小工具</p>
+    </div>
+  </header>
+  <main class="wrap" id="works">
+    <div class="heading">
+      <h2><img src="assets/works.png" alt="我的作品" width="254" height="57"></h2>
+      <div class="choices" role="group" aria-label="切换作品"></div>
+    </div>
+    <article>
+      <button class="cover" id="play">
+        <img alt="">
+        <span class="caption"></span>
+        <span class="circle"></span>
+      </button>
+      <div class="info">
+        <div aria-live="polite">
+          <h3></h3>
+          <p></p>
+        </div>
+        <div class="actions">
+          <button class="pixel primary" id="watch"><i></i>观看视频</button>
+          <button class="pixel" id="read"><i></i>图文介绍</button>
+        </div>
+      </div>
+    </article>
+  </main>
+  <dialog aria-labelledby="title">
+    <div class="heading">
+      <h2 id="title"></h2>
+      <button aria-label="关闭" id="close">×</button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</body>
+</html>
