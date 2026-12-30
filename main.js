@@ -9,6 +9,13 @@ const projects = [
     detail: '发布后，在运营大屏采集数据，比较同一条视频在四个平台的播放量，查看互动率和近 7 天涨粉情况。图中为演示数据。'
   },
   {
+    id: 'mellow',
+    name: 'MELLOW 音乐视频工作台',
+    tab: '音乐台',
+    label: '功能演示 · 43 秒',
+    description: '给歌曲配上画面和同步歌词，\n一次导出横屏、竖屏两个版本。'
+  },
+  {
     id: 'photo',
     name: '拾光',
     label: '6 月 14 日 · 海边',
@@ -137,6 +144,48 @@ function publishArticle(){
 
 function showArticle() {
   if (current.id === 'publish') return publishArticle()
+  if (current.id === 'mellow') {
+    const story = document.createElement('div');
+    story.className = 'mellow-story';
+    function addSection(title, text, ...shots) {
+      const heading = document.createElement('h4');
+      heading.textContent = title;
+      const gallery = document.createElement('div');
+      gallery.className = 'mellow-gallery';
+      for (const [file, alt] of shots) {
+        const image = new Image();
+        image.src = 'assets/' + file;
+        image.alt = alt;
+        gallery.append(image);
+      }
+      story.append(heading, paragraph(text), gallery);
+    }
+
+    addSection('从一首歌开始',
+      '把音频、封面和 LRC 歌词拖进工作台，就能预览《夏の余韻》。只有音频时，也可以粘贴单曲链接获取带时间轴的歌词，或从授权目录匹配。',
+      ['mellow-step-1.jpg', '导入歌曲、封面和歌词'], ['mellow-step-2.jpg', '智能歌词的链接输入框']);
+
+    addSection('让歌词和音乐对齐',
+      '播放时听到下一句，就点「打点」记下时间。原文与译文共享时间轴，调整一句就能同步更新两行。',
+      ['mellow-step-3.jpg', '对照双语预览，逐句校准时间']);
+
+    addSection('快速创作选模板，专业创作调细节',
+      '同一张晚霞封面，可以放进黑胶唱片，也可以铺成动态壁纸。选好版式后，切换视觉风格，再按画面调整背景模糊程度和歌词高亮。',
+      ['mellow-step-4.jpg', '经典封面、黑胶唱片、电影海报与动态壁纸'], ['mellow-step-5.jpg', '切换视觉风格，比较色调']);
+
+    addSection('选好片段，检查两种画幅',
+      '用智能选段定位想分享的部分，再微调起止时间。切换 16:9 横屏和 9:16 竖屏，检查唱片、封面与歌词的位置。',
+      ['mellow-step-9.jpg', '智能选段与时间轴'], ['mellow-step-6.jpg', '同一首歌的横竖屏构图']);
+
+    addSection('两首歌，四个导出任务',
+      '在项目库勾选两首歌，同时选中横屏和竖屏。每首歌各生成两个版本，队列里就有四个任务，可以分别查看进度。',
+      ['mellow-step-7.jpg', '批量设置两首歌的画幅'], ['mellow-step-8.jpg', '队列中的四个导出任务']);
+
+    addSection('成片预览',
+      '视频里的横屏示例以 1920 × 1080、每秒 30 帧导出为 MP4。播放时，双语歌词和音频波形随音乐变化。',
+      ['mellow.png', '《夏の余韻》原始成片截图']);
+    return openDialog(current.name + ' · 图文介绍', story);
+  }
   const image = new Image();
   image.src = 'assets/' + current.id + '-demo.png';
   image.alt = current.name + '操作示例';

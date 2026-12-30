@@ -112,14 +112,33 @@ body:has(dialog[open]) { overflow:hidden }
 .cover img[src$="publish.png"], #content img[src$="publish-demo.png"] { image-rendering:auto }
 dialog:has(video[src$="publish.mp4"]) { width:min(1140px,94vw) }
 dialog video[src$="publish.mp4"] { max-height:69dvh; background:#242138 }
-@media(max-width:960px) {
+@media(max-width:1040px) {
   main .heading { flex-direction:column; align-items:stretch; gap:14px }
   .choices button { flex:1; white-space:nowrap }
 }
-@media(max-width:470px) {
-  .choices { display:grid; grid-template-columns:repeat(2,1fr) }
+@media(max-width:650px) {
+  .choices { display:grid; grid-template-columns:repeat(3,1fr) }
   .choices button { width:100% }
   dialog:has(video[src$="publish.mp4"]) h2 { font-size:17px }
+}
+
+/* MELLOW */
+main:has([data-id="mellow"][aria-pressed="true"]) h3 { font-size:clamp(23px,2.3vw,34px) }
+dialog:has(video[src$="mellow.mp4"], .mellow-story) { width:min(1100px,96vw) }
+dialog video[src$="mellow.mp4"] { max-height:70dvh; background:#242138 }
+.cover img[src$="mellow.png"], #content .mellow-story img { image-rendering:auto }
+.cover img[src$="mellow.png"] + .caption { top:auto; bottom:12%; left:12% }
+dialog:has(.mellow-story) .heading { position:sticky; top:-24px; background:var(--paper); z-index:1 }
+.mellow-story h4 { font-size:22px; color:#44387d; margin:24px 0 0 }
+.mellow-gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr)); gap:12px }
+@media(max-width:800px) {
+  dialog:has(.mellow-story) .heading { top:-16px }
+  dialog:has(.mellow-story, video[src$="mellow.mp4"]) h2 { font-size:clamp(13px,3.8vw,16px); text-wrap:balance }
+
+}
+@media(max-width:380px) {
+  .choices button { gap:3px; font-size:14px }
+  .choices img { width:23px; height:23px }
 }
 
 dialog:has(.publish-story) { width:min(1170px,96vw); background:#fff7e7 }
